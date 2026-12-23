@@ -55,15 +55,14 @@
 | Kafka Producer   | `ACKS_CONFIG`                   | `"all"`                                                 | 메시지 내구성 보장      | Leader + Replica 모두 기록 후 성공 응답 |
 | Kafka Producer   | `KafkaTemplate<String,Object>`  | `outboxMessageRelayKafkaTemplate()`                     | Kafka 메시지 발행    | Spring Kafka Producer 추상화      |
 
-| 대분류              | 세부 설정                           | 현재 값 / 코드                                               | 역할              | 특징 / 목적                        |
-| ---------------- | ------------------------------- | ------------------------------------------------------- | --------------- | ------------------------------ |
-| Commit 이후 비동기 처리 | `ThreadPoolTaskExecutor`        | `messageRelayPublishingAfterTxExecutor()`               | 비동기 스레드 풀       | 트랜잭션 완료 후 메시지 발행               |
-| Commit 이후 비동기 처리 | `corePoolSize`                  | `20`                                                    | 기본 유지 스레드 수     | 동시에 여러 이벤트 처리 가능               |
-| Commit 이후 비동기 처리 | `maxPoolSize`                   | `50`                                                    | 최대 스레드 수        | 순간 트래픽 증가 대응                   |
-| Commit 이후 비동기 처리 | `queueCapacity`                 | `100`                                                   | 작업 대기 큐 크기      | 스레드 부족 시 임시 적재                 |
-| Commit 이후 비동기 처리 | `threadNamePrefix`              | `SPRING-BOOT-KAFKA-PATTERNS-OUTBOX-MESSAGE-RELAY`       | 스레드 이름 prefix   | 로그 추적 용이                       |
-| Commit 이후 비동기 처리 | 실행 방식                           | 병렬 처리                                                   | 다중 이벤트 동시 발행    | Throughput 향상                  |
-
+| 대분류              | 세부 설정                           | 현재 값 / 코드                                         | 역할              | 특징 / 목적                |
+| ---------------- | ------------------------------- |---------------------------------------------------| --------------- |------------------------|
+| Commit 이후 비동기 처리 | `ThreadPoolTaskExecutor`        | `messageRelayPublishingAfterTxExecutor()`         | 비동기 스레드 풀       | 트랜잭션 완료 후 메시지 발행       |
+| Commit 이후 비동기 처리 | `corePoolSize`                  | `1(2)`                                            | 기본 유지 스레드 수     | 단일 스레드(물리코어)           |
+| Commit 이후 비동기 처리 | `maxPoolSize`                   | `1(2)`                                            | 최대 스레드 수        | 단일 스레드(논리코어)           |
+| Commit 이후 비동기 처리 | `queueCapacity`                 | `100`                                             | 작업 대기 큐 크기      | 스레드 부족 시 임시 적재(TPS 고려) |
+| Commit 이후 비동기 처리 | `threadNamePrefix`              | `SPRING-BOOT-KAFKA-PATTERNS-OUTBOX-MESSAGE-RELAY` | 스레드 이름 prefix   | 로그 추적 용이               |
+| Commit 이후 비동기 처리 | 실행 방식                           | 병렬 처리                                             | 다중 이벤트 동시 발행    | Throughput 향상          |
 
 | 대분류              | 세부 설정                           | 현재 값 / 코드                                               | 역할              | 특징 / 목적                        |
 | ---------------- | ------------------------------- | ------------------------------------------------------- | --------------- | ------------------------------ |
